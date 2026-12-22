@@ -1,0 +1,328 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+ <meta name="theme-color" content="#174493">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <title>晴空来信 · 北信科沙河校区</title>
+ <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232369e1'/%3E%3Cpath%20fill='white'%20d='M6%2024L57%209L40%2056L29%2034L51%2015L24%2031Z'/%3E%3C/svg%3E">
+ <style>
+:root{
+ --color-primary:#2369e1;--color-secondary:#174493;--color-accent:#fab346;
+ --color-neutral-0:#fff;--color-neutral-50:#f8f9fa;--color-neutral-100:#f3f4f6;
+ --color-neutral-200:#e5e7eb;--color-neutral-300:#d1d5db;--color-neutral-400:#9ca3af;
+ --color-neutral-500:#6b7280;--color-neutral-900:#111827;--color-success:var(--color-primary);
+ --color-warning:#cd7722;--color-error:#b62437;--color-line:#c4d9fb;
+ --text-xs:12px;--text-sm:14px;--text-base:16px;--text-lg:20px;--text-xl:24px;--text-2xl:32px;
+ --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;
+ --space-7:28px;--space-8:32px;--space-9:36px;--space-10:40px;--space-11:44px;--space-12:48px;
+ --space-13:52px;--space-14:56px;--space-15:60px;--space-16:64px;
+ --size-action:var(--space-12);--radius:8px;--radius-sm:6px;--rule:1px;--stroke:2px;
+ --shadow-1:0 1px 3px rgb(0 0 0/.08);--shadow-2:0 4px 12px rgb(0 0 0/.1);
+ --halo:0 1px 3px rgb(21 38 65/.54);--ink-shadow:0 1px 3px rgb(16 36 74/.76);
+ --safe-t:max(var(--space-4),env(safe-area-inset-top));--safe-l:max(var(--space-4),env(safe-area-inset-left));
+ --safe-r:max(var(--space-4),env(safe-area-inset-right));--safe-b:max(var(--space-4),env(safe-area-inset-bottom));
+ --panel:calc(var(--space-16)*6);--speed-width:calc(var(--space-14)*4);
+ --nav:var(--space-11);--pad:calc(var(--space-16)*2);--big:var(--space-16);
+ --pad-gap:var(--space-3);--dot:var(--space-2);--surface:var(--color-neutral-0);
+ --progress-color:var(--color-primary);--slot:calc(var(--space-8) + var(--space-9));
+ --timing:150ms ease-out;--appear:.36s cubic-bezier(.2,.7,.35,1)
+}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;margin:0;touch-action:none;background:var(--color-neutral-50);color:var(--color-neutral-900)}
+body{font:400 var(--text-base)/1.5 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;position:fixed;inset:0;font-variant-numeric:tabular-nums}
+body,canvas{display:block}
+canvas{width:100%;height:100%;outline:none;touch-action:none}
+button,progress{appearance:none;-webkit-appearance:none;font:inherit;margin:0;display:flex;align-items:center;justify-content:center;gap:var(--space-2);touch-action:none;cursor:pointer;border:0}
+button{background:var(--surface);border-radius:var(--radius);padding:0;color:var(--color-secondary);height:var(--size-action);font-weight:600;transition:filter var(--timing),transform var(--timing);flex-shrink:0}
+button[disabled]{opacity:.55;cursor:default}
+button:focus-visible{outline:var(--stroke) solid var(--color-primary);outline-offset:var(--space-1)}
+@media(hover:hover){button:enabled:hover{filter:brightness(.9)}}
+button:enabled:active,.held{transform:scale(.94);filter:brightness(.9)}
+svg.lucide{display:block;flex-shrink:0;width:var(--space-5);height:var(--space-5);stroke-width:2}
+.major{background:var(--color-primary);color:var(--color-neutral-0);padding:0 var(--space-6)}
+.minor{box-shadow:inset 0 0 0 var(--rule) var(--color-line);padding:0 var(--space-4)}
+.flat{width:var(--size-action)}
+h1,h2,strong,b{font-weight:600;margin:0;line-height:1.25}
+h1{display:flex;gap:var(--space-3);align-items:center;justify-content:center;font-size:var(--text-base);letter-spacing:var(--stroke);text-align:center;color:var(--color-secondary);width:max-content;margin:auto;background:var(--surface);padding:var(--space-2) var(--space-4);border-radius:var(--radius-sm);box-shadow:var(--shadow-1)}
+h1 span{width:var(--space-1);height:var(--space-1);background:var(--color-accent);border-radius:50%}
+h2{font-size:var(--text-xl);text-align:center;color:var(--color-secondary)}
+.wash{display:grid;position:absolute;inset:0;background:var(--color-neutral-50);z-index:1;place-items:center}
+progress{position:absolute;width:calc(var(--space-16)*3);height:var(--space-1);bottom:18%;accent-color:var(--color-primary);border-radius:var(--radius-sm);overflow:hidden;background:var(--color-neutral-200)}
+progress::-webkit-progress-bar{background:var(--color-neutral-200)}progress::-webkit-progress-value{background:var(--color-primary);transition:width .24s ease-out}
+progress::-moz-progress-bar{background:var(--color-primary)}
+#start{position:absolute;inset:0;pointer-events:none;z-index:2;display:none}
+body[data-screen="start"] #start{display:grid;align-content:center;justify-items:center;width:50%;gap:clamp(var(--space-8),8vh,calc(var(--space-12)*2))}
+#branding{position:relative;width:100%}
+#brand{width:100%;margin:0 auto}
+.word{display:block;margin:auto;width:min(98%,calc(var(--space-16)*10));max-height:36vh;overflow:visible}
+#start .startActions{display:flex;gap:var(--space-3);align-items:center;justify-content:center;pointer-events:all}
+#start button{height:var(--space-14);box-shadow:var(--shadow-2);letter-spacing:var(--rule)}
+#takeoff{width:calc(var(--space-16)*3);font-size:var(--text-lg)}
+#explore{width:calc(var(--space-16)*2 + var(--space-4))}
+body:not(.loaded) #start{width:100%;display:grid}
+body:not(.loaded) #start .startActions,body:not(.loaded) #tools{display:none}
+body.loaded #start{animation:arrive var(--appear)}
+@keyframes arrive{from{opacity:0;transform:translateY(var(--space-3))}to{opacity:1;transform:translateY(0)}}
+#tools{display:flex;position:absolute;top:var(--safe-t);right:var(--safe-r);align-items:center;gap:var(--space-2);z-index:3}
+#tools button,#desktop button,#recover{width:var(--nav);height:var(--nav);border-radius:var(--radius);box-shadow:var(--shadow-1)}
+#tools button:first-child{padding:0 var(--space-3);width:auto}
+#marks{font-size:var(--text-sm);min-width:var(--space-6)}
+body[data-screen="start"] .flightAction,
+body:not(.muted) #audio svg+svg,body.muted #audio svg:first-child,body:not(.full) #full svg+svg,body.full #full svg:first-child,
+body:not(.walking) #land svg+svg,body:not(.walking) #keyLand svg+svg,body.walking #land svg:first-child,body.walking #keyLand svg:first-child,
+body.walking :is(#keyFlip,#flip,#brake,#camera,#indicator),body.walking #desktop #keyFlip,
+body.clean #tools,body:not(.clean) #reserve,body.clean #instruments>:not(#reserve),body.modal #tools{display:none}
+.paper{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow-2)}
+#instruments{position:absolute;inset:0;pointer-events:none;display:none}
+body[data-screen="play"] #instruments{display:block}
+#instruments button,#stick{pointer-events:auto}
+#dispatch{position:absolute;top:var(--safe-t);left:var(--safe-l);height:var(--slot);display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4) var(--space-3) var(--space-3)}
+#postmark{height:100%;aspect-ratio:1;display:grid;place-items:center;color:var(--color-neutral-0);background:var(--color-primary);border-radius:var(--radius-sm)}
+#postmark svg{display:none}
+body:not(.walking):not(.free) #postmark svg:first-child,body.free:not(.walking) #postmark svg:nth-child(2),body.walking #postmark svg:last-child{display:block}
+.line,.dual,.metrics{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3)}
+#route{min-width:calc(var(--space-16)*2 + var(--space-8));display:flex;flex-direction:column;gap:var(--space-2)}
+#destination{font-size:var(--text-base)}
+#fraction{font-size:var(--text-xs);color:var(--color-neutral-500)}
+#milestones{height:var(--space-1);display:flex;align-items:stretch;gap:var(--space-1)}
+#milestones i{background:var(--color-neutral-200);border-radius:var(--radius-sm);flex:1}
+#milestones .filled{background:var(--color-primary)}
+#milestones .next{background:var(--color-accent)}
+#status{position:absolute;top:calc(var(--safe-t) + var(--slot) + var(--space-2));left:var(--safe-l);display:flex;gap:var(--space-2);align-items:center;font-weight:600;color:var(--color-neutral-0);font-size:var(--text-sm);text-shadow:var(--ink-shadow)}
+#status span:not(:empty){padding:var(--space-1) var(--space-2);background:var(--color-secondary);border-radius:var(--radius-sm)}
+#status #chain:not(:empty){color:var(--color-neutral-900);background:var(--color-accent);text-shadow:none}
+#pickup{position:absolute;top:19%;left:50%;color:var(--color-neutral-0);font-weight:600;font-size:var(--text-lg);text-align:center;text-shadow:var(--ink-shadow);opacity:0}
+#pickup.show{animation:lift 1.56s cubic-bezier(.2,.66,.32,1)}
+@keyframes lift{0%{opacity:0;transform:translate(-50%,var(--space-5)) scale(.96)}18%,65%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,calc(-1 * var(--space-6)))}}
+#marker{position:absolute;top:0;left:0;will-change:transform;text-align:center;color:var(--color-neutral-0);display:grid;place-items:center;gap:var(--space-1);white-space:nowrap;line-height:1.25}
+#pointer{width:var(--space-7);height:var(--space-7);display:grid;place-items:center;filter:drop-shadow(var(--shadow-1))}
+#pointer svg{fill:var(--color-accent);stroke:var(--color-neutral-0);width:var(--space-6);height:var(--space-6)}
+#distance{font-size:var(--text-xs);padding:var(--space-1) var(--space-2);background:var(--color-secondary);border-radius:var(--radius-sm)}
+#indicator{position:absolute;bottom:var(--safe-b);left:50%;width:var(--speed-width);transform:translateX(-50%);color:var(--color-neutral-0);text-align:center;display:grid;justify-items:center;text-shadow:var(--ink-shadow)}
+.gauge{stroke-linecap:round;stroke-width:var(--space-3);fill:none;width:100%;filter:drop-shadow(var(--shadow-1));margin-bottom:calc(-1 * var(--space-6))}
+.gauge .rim{stroke:var(--color-neutral-0)}
+.gauge .rimInner,.gauge .fuel{stroke-width:var(--space-2)}
+.rimInner{stroke:var(--color-line)}
+.fuel{stroke:var(--color-primary);stroke-dasharray:100}
+.speedline{display:flex;gap:var(--space-2);align-items:baseline;justify-content:center;font-weight:600}
+.speedline svg{filter:drop-shadow(var(--shadow-1));align-self:center}
+#velocity{font-size:var(--text-2xl);line-height:1.25;font-style:italic}
+.speedline span{font-size:var(--text-xs)}
+#desktop,#reserve{position:absolute;bottom:var(--safe-b);right:var(--safe-r);gap:var(--space-2)}
+#desktop{display:flex}
+#desktop button{width:auto;padding:0 var(--space-3)}
+kbd{font-size:var(--text-xs);font-family:inherit}
+#pad,#move,.touch #desktop{display:none}
+.touch #move,.touch #pad{position:absolute;bottom:calc(var(--safe-b) + var(--space-2));display:flex;justify-content:center;align-items:center;gap:var(--pad-gap)}
+.touch #move{left:calc(var(--safe-l) + var(--space-3))}
+.touch #pad{right:var(--safe-r);display:grid;grid-template-columns:auto auto;justify-items:center;align-items:center}
+#stick,.round{display:grid;place-items:center;border-radius:50%;box-shadow:var(--shadow-2);touch-action:none}
+#stick{width:var(--pad);height:var(--pad);background:rgb(26 56 100/.27);box-shadow:inset 0 0 0 var(--stroke) rgb(255 255 255/.75);position:relative}
+#stick.held{filter:none}
+#nub{width:37%;height:37%;border-radius:50%;background:var(--surface);box-shadow:var(--shadow-1)}
+.round{width:var(--nav);height:var(--nav)}
+#boost,#brake{width:var(--big);height:var(--big)}
+#boost{color:var(--color-neutral-0);background:var(--color-primary)}
+:is(#boost,#brake) svg{width:var(--space-8);height:var(--space-8)}
+.touch.walking #pad{grid-template-columns:auto;justify-items:center}
+#recover{opacity:.55}
+
+#modal,#fault{position:absolute;z-index:5}
+#modal{inset:0;display:grid;place-items:center;padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);background:rgb(12 31 61/.38)}
+#modal .paper{position:relative;display:grid;width:min(100%,var(--panel));max-height:calc(100dvh - var(--safe-t) - var(--safe-b));gap:var(--space-4);padding:var(--space-8) var(--space-6) var(--space-6);animation:arrive var(--appear);overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
+#modal .dual{gap:var(--space-2)}
+#modal .dual button{flex:1;font-size:var(--text-sm);padding:0 var(--space-2)}
+#modal .minor[aria-pressed="true"]{background:var(--color-line)}
+#journal .line{height:var(--space-8)}
+.envelopeLine{position:absolute;top:0;left:0;right:0;height:var(--space-2);background:repeating-linear-gradient(-50deg,var(--color-primary) 0 var(--space-4),var(--surface) var(--space-4) var(--space-6),var(--color-accent) var(--space-6) var(--space-10),var(--surface) var(--space-10) var(--space-12))}
+#stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-2)}
+#stamps div{display:grid;justify-items:center;align-items:center;padding:var(--space-3) 0;gap:var(--space-2);border:var(--stroke) dashed var(--color-neutral-300);color:var(--color-neutral-500);border-radius:var(--radius-sm);background:var(--color-neutral-50);font-size:var(--text-sm)}
+#stamps .got{background:var(--color-neutral-0);border-color:var(--color-primary);color:var(--color-secondary)}
+#stamps .got svg{color:var(--color-primary)}
+#stamps svg{width:var(--space-8);height:var(--space-8)}
+.metrics{padding:var(--space-2) 0;justify-content:space-around;gap:var(--space-2)}
+.metrics div{text-align:center;font-size:var(--text-xs);color:var(--color-neutral-500)}
+.metrics b{font-size:var(--text-lg);color:var(--color-neutral-900);display:block;margin-bottom:var(--space-1)}
+#fault{top:50%;left:50%;transform:translate(-50%,-50%);padding:var(--space-6);display:grid;gap:var(--space-4);min-width:calc(var(--space-16)*4)}
+@media(max-aspect-ratio:11/10) and (min-height:501px){
+ body[data-screen="start"] #start{width:100%;display:flex;align-items:center;flex-direction:column;justify-content:space-between;padding:calc(var(--safe-t) + 6vh) var(--space-3) calc(var(--safe-b) + 6vh)}
+ #brand{width:min(100%,calc(var(--space-16)*8))}
+ .word{max-height:25vh}
+}
+@media(max-width:800px),(max-height:560px){
+ :root{--safe-t:max(var(--space-3),env(safe-area-inset-top));--safe-l:max(var(--space-3),env(safe-area-inset-left));--safe-r:max(var(--space-3),env(safe-area-inset-right));--safe-b:max(var(--space-3),env(safe-area-inset-bottom));--nav:var(--space-10);--slot:var(--space-14);--pad-gap:var(--space-2);--size-action:var(--space-11);--speed-width:calc(var(--space-10)*4)}
+ #dispatch{gap:var(--space-2);padding:var(--space-2) var(--space-3) var(--space-2) var(--space-2)}
+ #route{min-width:calc(var(--space-16)*2);gap:var(--space-1)}
+ #status{font-size:var(--text-xs)}
+ #destination{font-size:var(--text-sm)}
+ #velocity{font-size:var(--text-xl)}
+ .gauge{margin-bottom:calc(-1 * var(--space-4))}
+ #tools{gap:var(--space-1)}
+ #pad{--big:var(--space-14)}
+ #move{--pad:calc(var(--space-14)*2)}
+ h1{font-size:var(--text-sm);letter-spacing:var(--rule);gap:var(--space-2)}
+ #start button{height:var(--space-12);font-size:var(--text-base)}
+ #start .startActions{gap:var(--space-2)}
+ #takeoff{width:calc(var(--space-16)*2 + var(--space-4))}
+ #explore{width:calc(var(--space-16)*2)}
+ #desktop button{padding:0 var(--space-2)}
+}
+@media(max-width:550px){
+ :root{--speed-width:calc(var(--space-16)*2);--slot:var(--space-12)}
+ #dispatch{padding:var(--space-2)}
+ #route{min-width:calc(var(--space-12)*2 + var(--space-2))}
+ #route .line{gap:var(--space-1)}
+ #postmark{display:none}
+ #tools button:first-child{padding:0;gap:0;width:var(--nav)}
+ #marks,#hideUI{display:none}
+ #tools button{box-shadow:var(--shadow-1)}
+ #status{gap:var(--space-1);max-width:58%;flex-wrap:wrap}
+ #pickup{top:22%;font-size:var(--text-base)}
+ #indicator{bottom:calc(var(--safe-b) + var(--space-12)*3)}
+ .touch #move{left:var(--safe-l)}
+ .touch #move,.touch #pad{bottom:calc(var(--safe-b) + var(--space-4))}
+ #start .startActions{width:min(100%,calc(var(--space-16)*6));padding:0 var(--space-1)}
+ #start #takeoff{flex:1}
+ #modal .paper{padding:var(--space-6) var(--space-4) var(--space-4);gap:var(--space-3)}
+}
+@media(max-height:500px){
+ :root{--nav:var(--space-9);--slot:var(--space-12);--size-action:var(--space-10)}
+ #modal .paper{padding:var(--space-5) var(--space-4) var(--space-3);gap:var(--space-2)}
+ #stamps div{gap:var(--space-1);padding:var(--space-1) 0}
+ #stamps svg{width:var(--space-5);height:var(--space-5)}
+ h2{font-size:var(--text-lg)}
+ h1{font-size:var(--text-xs);padding:var(--space-1) var(--space-2)}
+ body[data-screen="start"] #start{width:51%;padding-left:var(--safe-l);gap:var(--space-6)}
+ #start button{height:var(--space-10);font-size:var(--text-sm);padding:0 var(--space-3)}
+ #takeoff,#explore{width:calc(var(--space-14)*2)}
+ #dispatch{padding:var(--space-2)}
+ #hideUI{display:none}
+ #pad{--big:var(--space-13)}
+ #move{--pad:calc(var(--space-12)*2)}
+ #pickup{top:25%;font-size:var(--text-sm)}
+ #indicator{bottom:var(--safe-b)}
+}
+@media(max-width:365px){
+ #tools{--nav:var(--space-9)}
+ #route{min-width:calc(var(--space-12)*2)}
+ #route .line{font-size:var(--text-xs)}
+ #status{max-width:70%}
+ #modal .dual button{font-size:var(--text-xs);gap:var(--space-1)}
+ #pad{--big:var(--space-12)}
+ #move{--pad:calc(var(--space-12)*2)}
+}
+@media(max-width:595px) and (max-height:440px){
+ #takeoff,#explore{width:calc(var(--space-12)*2 + var(--space-1))}
+ #start button{padding:0 var(--space-2)}
+ #move{--pad:calc(var(--space-11)*2)}
+ #tools{--nav:var(--space-8)}
+}
+@media(prefers-reduced-motion:reduce){
+ button,body.loaded #start,#modal .paper{animation:none;transition:none}
+}
+</style>
+</head>
+<body data-screen="start">
+ <canvas id="play" aria-label="晴空来信 3D 校园飞行" tabindex="0"></canvas>
+ <div id="warmup" class="wash"><progress max="1" value=".05" id="loading"></progress></div>
+ <main id="start">
+  <div id="branding">
+   <div id="brand"><svg role="img" aria-label="晴空来信" viewBox="-20 -38 532 247" class="word" xmlns="http://www.w3.org/2000/svg">
+<defs><g id="brandGlyphs"><path d="M567 413Q581 416 628.5 413.0Q676 410 690 405Q706 400 721.5 387.5Q737 375 737.0 367.0Q737 359 743.5 347.5Q750 336 745 329Q737 313 730 43Q728 -46 724.0 -60.0Q720 -74 708.5 -86.0Q697 -98 697 -100Q697 -103 686.5 -107.0Q676 -111 669 -111Q662 -111 662.0 -107.0Q662 -103 650.0 -91.5Q638 -80 638.0 -70.0Q638 -60 620 -46Q592 -26 573.5 -5.0Q555 16 555 24Q555 27 560.0 27.5Q565 28 573.5 25.0Q582 22 591 19Q613 11 627 15Q639 19 645.0 27.0Q651 35 655.0 59.0Q659 83 658.0 126.5Q657 170 656 243L653 360L643 365Q632 369 601 371Q554 373 526.5 357.5Q499 342 499 314Q499 302 501.0 299.0Q503 296 509 298Q563 312 593 312Q611 312 616.0 310.0Q621 308 630 297Q648 275 640.5 266.0Q633 257 598 258Q563 258 541.5 253.0Q520 248 509.0 253.0Q498 258 497 257Q495 255 494.5 226.0Q494 197 495 195Q498 190 535.5 198.0Q573 206 597 205Q613 204 617.5 201.5Q622 199 631 188Q648 164 640.5 154.5Q633 145 597 149Q563 151 539.0 142.5Q515 134 505.0 136.0Q495 138 493.5 133.0Q492 128 491 46L490 -37L479 -44Q469 -52 466.5 -51.0Q464 -50 464 -42Q464 -31 453 -1Q439 39 451 103Q456 133 461.5 184.5Q467 236 467 262Q467 297 469 301Q471 304 472.5 320.5Q474 337 474.0 352.5Q474 368 471 368Q468 368 470 374Q474 383 504.5 395.5Q535 408 567 413ZM561 811Q563 818 566.5 818.5Q570 819 586 818Q600 816 606.5 813.0Q613 810 621 801Q636 783 641.5 760.0Q647 737 641 720Q638 716 645 715Q653 715 691 716L745 718L760 701Q789 670 770 648Q765 643 753.0 642.0Q741 641 733 646Q725 649 691.0 653.5Q657 658 647 660Q639 662 636.5 655.0Q634 648 633 626L632 608H650Q667 607 674 607Q681 605 695.0 590.5Q709 576 709 568Q709 559 702 550Q696 543 692.0 542.5Q688 542 667 547Q644 551 639.0 547.0Q634 543 635 523L636 505H759Q878 505 895 496Q906 492 914 470Q923 449 923 444Q923 437 910.0 422.5Q897 408 891 408Q883 408 859 417Q800 442 672 449Q632 452 614 446Q571 432 567 440Q563 445 505 436Q451 428 434.5 423.5Q418 419 407.0 409.5Q396 400 389.0 400.5Q382 401 364 412Q359 415 354.0 417.5Q349 420 346.5 421.0Q344 422 344 422Q344 421 339 364Q336 317 335.5 255.5Q335 194 339 183Q342 174 336 174Q330 174 320.0 162.5Q310 151 307 142Q300 122 268 150Q257 160 253.0 167.5Q249 175 245 192Q238 219 238 229Q238 235 235.5 236.0Q233 237 221 235Q182 229 167 215Q161 210 153.0 192.5Q145 175 131 172Q122 169 118.0 171.0Q114 173 104 184Q92 200 92.0 205.0Q92 210 83 212Q77 214 77.0 229.5Q77 245 84 265Q92 287 95.5 345.0Q99 403 97 467Q95 544 99.5 566.0Q104 588 105.0 608.5Q106 629 115 636Q156 669 266 670Q331 671 338 666Q353 658 360.0 629.0Q367 600 359 581Q353 566 353.0 533.5Q353 501 349.0 473.0Q345 445 346.5 443.5Q348 442 372 452Q410 470 469 479Q543 491 545 498Q546 501 544.5 506.0Q543 511 543 525Q543 537 537.0 538.0Q531 539 516 529Q507 523 503.0 523.0Q499 523 488 528Q471 537 470.5 540.5Q470 544 469 551Q468 558 487.5 568.5Q507 579 534 584Q544 586 547.5 592.5Q551 599 553 627L556 655L525 651Q494 649 486.0 643.5Q478 638 471.0 638.0Q464 638 461 631Q458 626 455.5 626.0Q453 626 446 630Q436 635 426.0 644.0Q416 653 416 657Q416 663 426.0 670.5Q436 678 449 680Q466 685 478.0 689.0Q490 693 521.0 696.0Q552 699 553.0 703.0Q554 707 556.0 754.5Q558 802 561 811ZM262 567Q262 586 261.5 602.0Q261 618 260.5 628.0Q260 638 259 638Q255 636 243.5 633.0Q232 630 215.5 630.0Q199 630 192.0 626.5Q185 623 169 616Q143 605 163 596Q172 592 171.5 587.0Q171 582 167.0 541.5Q163 501 162 495Q161 492 163.0 490.5Q165 489 171 490Q226 494 237.0 494.0Q248 494 250 491Q256 481 259.0 499.0Q262 517 262 567ZM158 356Q158 292 159.5 290.5Q161 289 182.5 295.0Q204 301 227.0 303.5Q250 306 251.5 310.0Q253 314 252 384V454L244 443Q236 432 214.0 429.5Q192 427 174 425L157 421Z" transform="translate(0 144) rotate(-8) scale(0.149 -0.149)"/><path d="M524 302Q540 306 568.0 303.5Q596 301 604 295Q611 289 616.5 276.5Q622 264 622 254Q622 232 601 219Q592 214 587.0 214.0Q582 214 567 218Q549 224 533.0 224.5Q517 225 513.5 220.5Q510 216 518.0 186.5Q526 157 520 123Q509 43 521 47Q527 49 680 56Q720 57 738 51Q773 40 784.0 12.5Q795 -15 773 -33Q759 -45 741 -50Q727 -53 718.5 -52.5Q710 -52 690 -45Q668 -38 648.0 -36.5Q628 -35 543 -36Q427 -37 376 -45Q296 -59 296 -76Q296 -81 285.0 -78.5Q274 -76 273 -80Q270 -86 264.0 -83.0Q258 -80 244 -66Q230 -52 221.5 -33.0Q213 -14 216 -8Q219 -3 239.0 0.0Q259 3 280.5 11.0Q302 19 351 26L398 33L400 70Q400 107 404.0 132.5Q408 158 411 184L414 209L401 206Q389 202 381.0 202.5Q373 203 356 197L339 192L322 209Q304 228 304 231Q306 242 331.0 258.5Q356 275 374 279Q507 298 524 302ZM550 472Q561 483 571 483Q585 483 627.5 471.5Q670 460 680 453Q694 445 710 436Q733 426 738.5 415.5Q744 405 742 378Q739 353 732.5 341.0Q726 329 710 324Q692 318 677.5 323.5Q663 329 643 349Q619 374 600.0 390.5Q581 407 561 434L540 462ZM317 422Q317 427 331.0 449.5Q345 472 345.5 486.0Q346 500 356.5 513.0Q367 526 376 526Q391 526 413.5 504.0Q436 482 441 462Q444 449 435.0 435.0Q426 421 412 416Q395 409 395.0 404.0Q395 399 378.5 386.0Q362 373 352 362L311 326Q281 301 279 297Q274 293 252.5 280.5Q231 268 227 268Q221 268 220.5 270.0Q220 272 224 277Q230 288 230.0 292.5Q230 297 250 318Q264 333 290.5 374.5Q317 416 317 422ZM417 787Q417 798 455 779Q506 752 510 700Q512 674 516.0 669.5Q520 665 562.0 659.5Q604 654 627.0 648.5Q650 643 676.0 639.5Q702 636 712.5 632.0Q723 628 753 627Q807 625 844 607Q852 603 855.0 598.0Q858 593 860 579Q868 532 838 509Q823 498 821.5 495.0Q820 492 802.0 492.0Q784 492 766 504Q737 527 714 507Q673 475 661 475Q651 475 655 482Q657 485 664 494Q692 530 692 555Q692 570 684.5 575.0Q677 580 647 586Q621 592 601.0 599.5Q581 607 540 610L499 613L483 598Q467 581 463 581Q458 581 445.5 589.5Q433 598 433 601Q433 612 425.5 614.0Q418 616 395 612Q371 608 332.5 597.5Q294 587 281 580Q264 573 253 521L242 470Q236 442 234 422Q233 403 220.0 391.5Q207 380 187 380Q175 380 169.0 382.5Q163 385 153 398Q142 411 139.5 418.0Q137 425 139 447Q141 475 141.5 479.0Q142 483 148 489Q154 494 169.5 526.0Q185 558 193.0 571.0Q201 584 211.0 602.5Q221 621 229 628Q235 634 236.5 634.0Q238 634 242 628Q251 616 273 627Q302 641 369 653L409 661L407 700Q404 738 401.0 754.0Q398 770 407.5 776.0Q417 782 417 787Z" transform="translate(118 123) rotate(2) scale(0.136 -0.136)"/><path d="M407 812Q412 818 419.0 816.5Q426 815 435.0 805.5Q444 796 453 780Q463 765 463.0 740.5Q463 716 461 707Q457 696 464.5 692.5Q472 689 497 688Q530 687 534 686Q539 686 548.0 673.0Q557 660 559 652Q565 623 543 615Q530 611 522.5 611.5Q515 612 500 618Q481 627 473.0 626.0Q465 625 460 613Q456 601 453.5 547.5Q451 494 456 493Q460 492 478.5 517.5Q497 543 507 565Q517 584 522.5 588.0Q528 592 543 589Q559 586 586.5 556.0Q614 526 611 516Q607 507 604.0 507.0Q601 507 583.0 490.5Q565 474 550.0 465.5Q535 457 534 451Q533 447 548.0 444.5Q563 442 586.5 441.5Q610 441 637 442Q709 447 731.5 446.5Q754 446 763 441Q772 433 784 427Q792 423 793.5 417.5Q795 412 795 394Q794 367 787 358Q778 348 760.0 350.0Q742 352 733 365Q728 371 710.5 371.0Q693 371 638.0 375.0Q583 379 530 379Q481 379 479.0 372.0Q477 365 514 325Q524 314 565.0 286.0Q606 258 612 258Q615 258 635 244Q660 227 787 172Q809 164 838.5 157.0Q868 150 877.5 142.5Q887 135 892 135Q897 135 908.0 128.5Q919 122 924 115Q934 104 927.0 88.5Q920 73 905 70Q809 56 789 47Q771 39 771.0 35.5Q771 32 763.5 31.5Q756 31 746.0 34.0Q736 37 729 42Q714 52 709.0 52.0Q704 52 702.0 56.0Q700 60 691.5 60.0Q683 60 678.5 65.0Q674 70 648.0 87.5Q622 105 601.0 122.0Q580 139 576 139Q572 139 540.5 170.5Q509 202 497 218Q484 236 479.5 240.0Q475 244 466 259Q452 282 443 276Q438 274 436 131Q433 -49 419 -70Q414 -78 414.0 -83.5Q414 -89 403.5 -99.5Q393 -110 389 -110Q384 -110 375.5 -101.5Q367 -93 360 -47Q355 -16 355.0 -3.0Q355 10 360 37Q364 58 365.5 98.0Q367 138 366.5 170.0Q366 202 364 202Q359 202 283 128Q257 104 252.5 104.0Q248 104 248.0 100.0Q248 96 231 88Q205 75 182 53Q171 43 125 20Q111 14 93.0 13.0Q75 12 72 17Q70 22 89 34Q106 46 129.0 68.0Q152 90 165 107Q177 125 181.5 129.0Q186 133 202 151Q248 204 270 229Q283 242 283.0 244.0Q283 246 312 284Q366 356 358 363Q356 365 322.0 359.0Q288 353 263 345L222 334Q201 327 178.0 315.5Q155 304 145 294Q123 271 99 283Q81 293 76.5 299.0Q72 305 71 321Q70 335 72.0 339.5Q74 344 81 350Q102 365 167 386Q191 395 230.0 405.5Q269 416 275 416Q281 416 276 426Q274 429 269 435Q260 450 260.0 455.0Q260 460 253.5 480.0Q247 500 251 511Q262 537 291 540Q304 541 308 532Q314 519 322.5 521.0Q331 523 350 542Q372 567 380 567Q385 567 386.0 571.5Q387 576 385 593Q383 619 382 620Q379 624 351.5 616.5Q324 609 315 602Q308 597 303.5 596.5Q299 596 290 599Q276 603 267.0 616.5Q258 630 263 640Q267 650 293.5 661.5Q320 673 351 678L388 685L390 732Q393 791 407 812ZM359 431Q375 433 379.0 443.5Q383 454 382 496Q381 536 377 536Q376 536 374 533Q368 525 366 509Q362 489 356.5 466.0Q351 443 346 438Q340 430 347 430Q351 430 359 431Z" transform="translate(221 122) rotate(-8) scale(0.131 -0.131)"/><path d="M596 227Q613 231 656.0 230.0Q699 229 716 224Q734 220 738.5 220.5Q743 221 748 226Q754 232 757.0 232.0Q760 232 767 227Q782 218 819 201Q834 195 841 178Q855 148 832 134Q816 122 800.5 107.0Q785 92 785 87Q785 82 778 82Q771 82 757.0 73.5Q743 65 743.0 61.0Q743 57 751 55Q772 48 773.0 8.0Q774 -32 753 -40Q747 -43 735 -37Q711 -26 651.0 -22.0Q591 -18 574 -27Q567 -31 564.5 -43.5Q562 -56 558.5 -56.0Q555 -56 534 -37Q513 -18 492.0 24.0Q471 66 459 113Q448 157 458 157Q463 157 462.0 164.5Q461 172 461 178Q463 188 502.5 202.5Q542 217 596 227ZM683 176Q577 186 564 173Q561 170 548 170Q535 170 523.5 163.0Q512 156 512 147Q512 134 525.0 101.0Q538 68 548 57Q553 52 590 57Q621 60 636.0 68.0Q651 76 669 98Q682 112 697.5 138.0Q713 164 713 170Q713 173 683 176ZM595 357Q624 369 649 369Q681 368 694.5 359.5Q708 351 711 328Q713 309 705.0 300.0Q697 291 688.5 293.5Q680 296 674 292Q665 284 570 283Q551 283 543.5 284.5Q536 286 527 293Q517 301 516.0 304.0Q515 307 518 312Q525 319 525 325Q525 333 595 357ZM655 496Q657 498 667.0 497.0Q677 496 691.5 494.0Q706 492 711 490Q730 482 738 460Q743 449 735 437Q729 427 724.5 425.0Q720 423 704 424Q682 425 671.5 416.5Q661 408 654 411Q613 421 595 409L580 400L555 409Q524 420 518.5 426.0Q513 432 521 448Q529 466 623 486Q655 493 655 496ZM364 750Q378 763 383.5 766.0Q389 769 398 766Q422 763 441 733Q449 720 446 690Q442 667 438.0 659.0Q434 651 425 651Q416 651 380.5 607.5Q345 564 345 553Q345 550 326 526L308 501L336 483Q360 467 364.5 459.5Q369 452 372 425Q376 399 374.5 385.0Q373 371 364 345Q354 314 352 304Q351 296 347.5 238.5Q344 181 344 170Q348 86 352 82Q353 78 353.5 47.5Q354 17 362 0Q370 -14 369.5 -18.5Q369 -23 360 -35Q344 -54 319.5 -61.5Q295 -69 277 -60Q268 -56 257.5 -34.5Q247 -13 240 12Q235 32 242.0 40.0Q249 48 249.0 54.0Q249 60 255.0 75.0Q261 90 261.0 114.0Q261 138 267.5 167.5Q274 197 274.0 303.0Q274 409 278.5 426.5Q283 444 282 455Q280 456 278.5 457.5Q277 459 267.0 450.0Q257 441 243.5 427.5Q230 414 204 386Q177 357 151.5 337.0Q126 317 119 310Q86 273 67 268Q59 266 57.5 267.0Q56 268 58 275Q65 295 122 362Q190 440 258 554Q276 586 310.5 653.5Q345 721 345 726Q345 729 364 750ZM554 757Q562 770 570.5 771.5Q579 773 598 766Q614 761 635.5 749.0Q657 737 663 730Q677 713 683.0 679.5Q689 646 677 641Q672 639 672 631Q672 624 686.5 623.0Q701 622 784 622Q878 623 901.5 619.0Q925 615 935 599Q943 587 943.5 567.5Q944 548 937 543Q930 537 930 531Q930 525 920.5 523.5Q911 522 897.5 528.0Q884 534 874 542Q856 559 778.0 568.0Q700 577 640 568L573 559Q461 543 437 509Q426 495 415 498Q403 500 386.5 512.0Q370 524 370 530Q370 543 378.5 549.0Q387 555 419 568Q495 597 567 605Q606 609 608.5 611.5Q611 614 597.5 627.5Q584 641 584.0 647.0Q584 653 569.5 686.0Q555 719 551 724Q541 734 554 757Z" transform="translate(323 112) rotate(4) scale(0.143 -0.143)"/></g></defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M42 168Q129 134 262 137T464 119Q361 159 271 155T42 168" fill="#ffffff" stroke="#ffffff" stroke-width="11"/>
+<path d="M42 168Q132 137 259 141T456 122Q370 155 262 150T42 168" fill="#2369e1"/>
+<path d="M42 171Q142 146 195 152" fill="none" stroke="#174493" stroke-width="3"/>
+<path d="M285 28C286 5 306 -13 328 -14C355 -15 348 16 333 12Q318 6 363 -15" fill="none" stroke="#2369e1" stroke-width="3" stroke-dasharray="6 9"/>
+<path d="M359 -19L416 -33L392 6L383 -8L367 3L370 -14Z" fill="#2369e1" stroke="#fff" stroke-width="5"/>
+<path d="M371 -12L414 -32L383 -8L367 3Z" fill="#174493"/>
+<path d="M169 3L171 16L181 20L171 24L169 36L165 25L155 20L166 16Z" fill="#f8ab31"/>
+<use href="#brandGlyphs" stroke="#174493" stroke-width="85" fill="#174493" transform="translate(0 6)"/>
+<use href="#brandGlyphs" stroke="white" stroke-width="88" fill="white"/>
+<use href="#brandGlyphs" stroke="#174493" stroke-width="9" fill="#174493"/>
+<path d="M469 30L474 46L487 50L475 55L471 70L465 55L454 51L466 45Z" fill="#ffb535" stroke="#ffffff" stroke-width="3"/>
+</g></svg></div>
+   <h1>北京信息科技大学<span></span>沙河校区</h1>
+  </div>
+  <div class="startActions">
+   <button class="major" id="takeoff" data-act="start" disabled><i data-lucide="send"></i>起飞</button>
+   <button class="minor" id="explore" data-act="explore" disabled><i data-lucide="compass"></i>自由飞行</button>
+  </div>
+ </main>
+ <div id="instruments">
+   <div id="dispatch" class="paper">
+     <span id="postmark"><i data-lucide="mail"></i><i data-lucide="compass"></i><i data-lucide="footprints"></i></span>
+     <div id="route"><div class="line"><strong id="destination">智慧树</strong><span id="fraction">0 / 10</span></div><div id="milestones"></div></div>
+   </div>
+   <div id="status"><span id="clock"></span><span id="chain"></span></div>
+   <div id="pickup" aria-live="polite"></div>
+   <div id="marker"><span id="pointer"><i data-lucide="navigation-2"></i></span><strong id="distance"></strong></div>
+   <div id="indicator">
+    <svg viewBox="0 0 220 66" class="gauge" aria-hidden="true">
+     <path class="rim" d="M9 19L45 27Q110 41 175 27L211 19"/>
+     <path class="rimInner" d="M9 19L45 27Q110 41 175 27L211 19"/>
+     <path class="fuel" id="fuel" pathLength="100" d="M9 19L45 27Q110 41 175 27L211 19"/>
+    </svg>
+    <div class="speedline"><i data-lucide="wind"></i><b id="velocity">0</b><span>km/h</span></div>
+    <div id="windTicks"></div>
+   </div>
+   <div id="move"><div id="stick"><div id="nub"></div></div></div>
+   <div id="pad">
+    <button id="flip" class="round" data-act="flip" title="翻滚 Q" aria-label="翻滚"><i data-lucide="rotate-3d"></i></button>
+    <button id="land" class="round" data-act="land" aria-label="降落" title="落地步行 F"><i data-lucide="footprints"></i><i data-lucide="send"></i></button>
+    <button id="brake" class="round" data-press="brake" title="减速" aria-label="减速"><i data-lucide="chevrons-down"></i></button>
+    <button id="boost" class="round" data-press="boost" title="加速" aria-label="加速"><i data-lucide="chevrons-up"></i></button>
+   </div>
+   <div id="desktop">
+    <button data-act="flip" id="keyFlip" title="翻滚 Q"><i data-lucide="rotate-3d"></i><kbd>Q</kbd></button>
+    <button data-act="land" id="keyLand" title="落地步行 F"><i data-lucide="footprints"></i><i data-lucide="send"></i><kbd>F</kbd></button>
+   </div>
+   <div id="reserve">
+    <button id="recover" data-act="clean" aria-label="显示仪表"><i data-lucide="eye"></i></button>
+   </div>
+ </div>
+ <nav id="tools">
+  <button class="flightAction" data-act="journal" aria-label="邮戳册" title="邮戳册 J"><i data-lucide="stamp"></i><span id="marks"></span></button>
+  <button id="hideUI" data-act="clean" class="flightAction" aria-label="隐藏仪表" title="隐藏仪表 P"><i data-lucide="eye-off"></i></button>
+  <button class="flightAction" id="camera" data-act="view" aria-label="切换视角" title="视角 C"><i data-lucide="camera"></i></button>
+  <button data-act="sound" id="audio" aria-label="声音" title="声音 M"><i data-lucide="volume-2"></i><i data-lucide="volume-x"></i></button>
+  <button id="full" data-act="full" aria-label="全屏" title="全屏 G"><i data-lucide="maximize"></i><i data-lucide="minimize"></i></button>
+  <button class="flightAction" data-act="pause" aria-label="暂停" title="暂停 Esc"><i data-lucide="pause"></i></button>
+ </nav>
+ <div class="modal" id="modal" hidden>
+   <section class="paper" id="pause" hidden>
+      <div class="envelopeLine"></div>
+      <h2 id="pauseTitle">飞行暂停</h2>
+      <button class="major" data-act="resume"><i data-lucide="play"></i>继续</button>
+      <div class="dual">
+       <button class="minor" id="mode" data-act="mode"><i data-lucide="compass"></i><span>自由飞行</span></button>
+       <button class="minor" id="flipPitch" aria-pressed="false" data-act="invert"><i data-lucide="arrow-up-down"></i>反转俯仰</button>
+      </div>
+      <div class="dual">
+       <button class="minor" data-act="retry"><i data-lucide="rotate-ccw"></i>重新起飞</button>
+       <button class="minor" data-act="home"><i data-lucide="house"></i>主画面</button>
+      </div>
+   </section>
+   <section class="paper" id="journal" hidden>
+     <div class="envelopeLine"></div>
+     <div class="line"><h2>沙河邮戳册</h2><button class="flat" data-act="resume" aria-label="关闭"><i data-lucide="x"></i></button></div>
+     <div id="stamps"></div>
+     <div id="journalStats" class="metrics"></div>
+   </section>
+   <section class="paper" id="finish" hidden>
+     <div class="envelopeLine"></div>
+     <h2 id="finishTitle">全程送达</h2>
+     <div class="metrics" id="results"></div>
+     <button class="major" data-act="next"><i data-lucide="send"></i>下一条航线</button>
+     <div class="dual"><button class="minor" data-act="explore"><i data-lucide="compass"></i>自由飞行</button>
+     <button class="minor" data-act="retry"><i data-lucide="rotate-ccw"></i>再飞一次</button></div>
+   </section>
+ </div>
+ <div id="fault" class="paper" hidden><strong id="faultText"></strong><button id="refresh" class="major">重新载入</button></div>
+ <script src="app.js"></script>
+</body>
+</html>
