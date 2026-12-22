@@ -224,6 +224,30 @@ kbd{font-size:var(--text-xs);font-family:inherit}
 @media(prefers-reduced-motion:reduce){
  button,body.loaded #start,#modal .paper{animation:none;transition:none}
 }
+
+body:not(.touch) #sensorButtons,body:not(.touch) #tilt,body.walking #tilt,body.walking #sensorButtons{display:none}
+#tools #tilt{width:auto;padding:0 var(--space-3);font-size:var(--text-sm)}
+#tilt svg{transform:rotate(24deg)}
+#tools #tilt[aria-pressed="true"],#modal #tiltPause[aria-pressed="true"]{background:var(--color-primary);color:var(--color-neutral-0)}
+#sensorNote{position:absolute;top:calc(var(--safe-t) + var(--nav) + var(--space-2));right:var(--safe-r);background:var(--surface);color:var(--color-secondary);font-weight:600;font-size:var(--text-sm);border-radius:var(--radius-sm);padding:var(--space-2) var(--space-3);box-shadow:var(--shadow-1);pointer-events:none;z-index:8}
+body.modal #sensorNote{top:var(--safe-t);right:50%;transform:translateX(50%)}
+body[data-screen="play"] #tools #tilt span{display:none}
+body[data-screen="play"] #tools #tilt{width:var(--nav);padding:0}
+body.calibrating #tilt svg{animation:tilt .8s infinite alternate ease-in-out}
+@keyframes tilt{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+@media(max-width:610px){
+ body.touch[data-screen="play"] #full,body.touch[data-screen="play"] #hideUI{display:none}
+ #tools{gap:var(--space-1)}
+}
+@media(max-width:375px){
+ body.touch[data-screen="play"] #tools{--nav:var(--space-9)}
+ #dispatch{padding:var(--space-2)}
+}
+@media(max-width:344px){
+ body.touch[data-screen="play"] #tools{--nav:var(--space-8)}
+ body.touch[data-screen="play"] #tools #audio{display:none}
+ body.touch #tools #tilt span{display:none}
+}
 </style>
 </head>
 <body data-screen="start">
@@ -289,6 +313,7 @@ kbd{font-size:var(--text-xs);font-family:inherit}
   <button class="flightAction" data-act="journal" aria-label="邮戳册" title="邮戳册 J"><i data-lucide="stamp"></i><span id="marks"></span></button>
   <button id="hideUI" data-act="clean" class="flightAction" aria-label="隐藏仪表" title="隐藏仪表 P"><i data-lucide="eye-off"></i></button>
   <button class="flightAction" id="camera" data-act="view" aria-label="切换视角" title="视角 C"><i data-lucide="camera"></i></button>
+  <button data-act="tilt" id="tilt" aria-label="体感飞行" title="陀螺仪" aria-pressed="false"><i data-lucide="smartphone"></i><span>体感</span></button>
   <button data-act="sound" id="audio" aria-label="声音" title="声音 M"><i data-lucide="volume-2"></i><i data-lucide="volume-x"></i></button>
   <button id="full" data-act="full" aria-label="全屏" title="全屏 G"><i data-lucide="maximize"></i><i data-lucide="minimize"></i></button>
   <button class="flightAction" data-act="pause" aria-label="暂停" title="暂停 Esc"><i data-lucide="pause"></i></button>
@@ -298,6 +323,10 @@ kbd{font-size:var(--text-xs);font-family:inherit}
       <div class="envelopeLine"></div>
       <h2 id="pauseTitle">飞行暂停</h2>
       <button class="major" data-act="resume"><i data-lucide="play"></i>继续</button>
+      <div class="dual" id="sensorButtons">
+       <button class="minor" id="tiltPause" data-act="tilt" aria-pressed="false"><i data-lucide="smartphone"></i><span>陀螺仪</span></button>
+       <button class="minor" id="center" data-act="center" disabled><i data-lucide="locate-fixed"></i>重新校准</button>
+      </div>
       <div class="dual">
        <button class="minor" id="mode" data-act="mode"><i data-lucide="compass"></i><span>自由飞行</span></button>
        <button class="minor" id="flipPitch" aria-pressed="false" data-act="invert"><i data-lucide="arrow-up-down"></i>反转俯仰</button>
@@ -322,7 +351,8 @@ kbd{font-size:var(--text-xs);font-family:inherit}
      <button class="minor" data-act="retry"><i data-lucide="rotate-ccw"></i>再飞一次</button></div>
    </section>
  </div>
+ <output id="sensorNote" role="status" hidden></output>
  <div id="fault" class="paper" hidden><strong id="faultText"></strong><button id="refresh" class="major">重新载入</button></div>
- <script src="app.js"></script>
+ <script src="app.js?v=12787a4f8c"></script>
 </body>
 </html>
